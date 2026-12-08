@@ -125,13 +125,40 @@ class DoublyLinkedList:
 
     if node1_to_swap is None and node2_to_swap is None:
       return None
+    prev1 = node1_to_swap.get_prev_node()
+    next1 = node1_to_swap.get_next_node()
+    prev2 = node2_to_swap.get_prev_node()
+    next2 = node2_to_swap.get_next_node()
+
+    if next1 is node2_to_swap:
+        # Adjacent: node1 immediately before node2
+        prev1.set_next_node(node2_to_swap)
+        node2_to_swap.set_prev_node(prev1)
+        node2_to_swap.set_next_node(node1_to_swap)
+        node1_to_swap.set_prev_node(node2_to_swap)
+        node1_to_swap.set_next_node(next2)
+        next2.set_prev_node(node1_to_swap)
+    elif next2 is node1_to_swap:
+        # Adjacent: node2 immediately before node1
+        prev2.set_next_node(node1_to_swap)
+        node1_to_swap.set_prev_node(prev2)
+        node1_to_swap.set_next_node(node2_to_swap)
+        node2_to_swap.set_prev_node(node1_to_swap)
+        node2_to_swap.set_next_node(next1)
+        next1.set_prev_node(node2_to_swap)
     else:
-      next_node = node2_to_swap.get_next_node()
-      prev_node = node1_to_swap.get_prev_node()
-      if next_node:
-        next_node.set_prev_node(prev_node)
-      if prev_node:
-        prev_node.set_next_node(next_node) 
+        # Non-adjacent: general case
+        # Fix the neighbors
+        prev1.set_next_node(node2_to_swap)
+        next1.set_prev_node(node2_to_swap)
+        prev2.set_next_node(node1_to_swap)
+        next2.set_prev_node(node1_to_swap)
+
+        # Fix the swapped nodes themselves
+        node1_to_swap.set_prev_node(prev2)
+        node1_to_swap.set_next_node(next2)
+        node2_to_swap.set_prev_node(prev1)
+        node2_to_swap.set_next_node(next1) 
 
 
   def stringify_list(self):
